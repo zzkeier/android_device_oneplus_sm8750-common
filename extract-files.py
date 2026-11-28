@@ -55,8 +55,6 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed('libtinyxml2.so', 'libtinyxml2-v34.so'),
     'odm/etc/init/init.network.rc': blob_fixup()
         .regex_replace(r'/\* (Huo\.Chen@SYSTEM\.RF, 2024/09/06, Add for ICC) \*/', r'# \1'),
-    'product/etc/sysconfig/com.android.hotwordenrollment.common.util.xml': blob_fixup()
-        .regex_replace('/my_product', '/product'),
     # WfdCommon.jar: 上游 24.0 的 WFD system blobs 是从另一台机 (marvel_g A171WEH.20) 换过来的，
     # 那个 jar 需要本补丁补一个 4 参 listen 重载。本分支用 PKX110 原厂 WFD blobs，jar 里本来
     # 就带 4 参 listen（且没有补丁所调用的 6 参版本），补丁在此既打不上也不兼容，故不应用。
@@ -103,8 +101,6 @@ blob_fixups: blob_fixups_user_type = {
     'vendor/etc/seccomp_policy/gnss@2.0-qsap-location.policy': blob_fixup()
         .add_line_if_missing('sched_get_priority_min: 1')
         .add_line_if_missing('sched_get_priority_max: 1'),
-    'odm/lib64/liboprec_audrec.so': blob_fixup()
-        .replace_needed('libstdc++.so', 'libstdc++_vendor.so'),
     (
         'vendor/lib64/libVoiceSdk.so',
         'vendor/lib64/libcapiv2uvvendor.so',
@@ -122,8 +118,6 @@ blob_fixups: blob_fixups_user_type = {
         ),
     # libhwcsensor is currently unused (it depends on libcwb_qcom_aidl, which is not in
     # the tree), so it was dropped from the proprietary file list.
-    'vendor/lib64/libsdmclient.so': blob_fixup()
-        .replace_needed('vendor.qti.hardware.display.config-V11-ndk.so', 'vendor.qti.hardware.display.config-V12-ndk.so'),
     (
         'vendor/lib64/libloc_api_v02.so',
         'vendor/lib64/libloc_core.so',
