@@ -150,10 +150,6 @@ TARGET_KERNEL_EXT_MODULES := \
     qcom/opensource/wlan/qcacld-3.0/.wcn7750 \
     qcom/opensource/bt-kernel
 
-# oplus/kernel/nfc/{oplus_nfc,thn31} are deliberately not listed here: upstream
-# 405de46 added them for the 24.0 kernel, but our kernel/oneplus/sm8750-modules is
-# still on lineage-22.2 and has no oplus/kernel/nfc directory, which would fail the
-# kbuild loop. Restore them once the kernel modules repo is bumped.
 TARGET_KERNEL_EXT_MODULES += \
     oplus/hardware/radio/kernel/mdmfeature:kbuild \
     oplus/kernel/camera:kbuild \
@@ -167,6 +163,8 @@ TARGET_KERNEL_EXT_MODULES += \
     oplus/kernel/network/oplus_network_esim:kbuild \
     oplus/kernel/network/oplus_network_sim_detect:kbuild \
     oplus/kernel/network/oplus_rf_cable_monitor:kbuild \
+    oplus/kernel/nfc/oplus_nfc:kbuild \
+    oplus/kernel/nfc/thn31:kbuild \
     oplus/kernel/touchpanel/oplus_touchscreen_v2/touch_custom:kbuild \
     oplus/kernel/touchpanel/oplus_touchscreen_v2:kbuild \
     oplus/kernel/touchpanel/synaptics_hbp:kbuild \
