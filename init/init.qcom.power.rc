@@ -1,0 +1,20 @@
+#
+# SPDX-FileCopyrightText: The AbyssOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+# Default uclamp values for the cgroup scheduling groups.
+# These are the boot state; the power HAL (power-libperfmgr) adjusts them
+# per hint afterwards. Values picked for PELT/EAS style scheduling:
+#   - top-app:  latency sensitive, floor 10 so it never sinks to idle capacity
+#   - foreground: latency sensitive, small floor
+#   - background: capped at 50% so it cannot starve the foreground
+#   - dex2oat:  capped at 60% for the same reason
+on property:sys.boot_completed=1
+    # power-libperfmgr waits for this before it starts its node looper.
+    setprop vendor.powerhal.init 1
+    write /dev/cpuctl/top-app/cpu.uclamp.min 10
+    write /dev/cpuctl/top-app/cpu.uclamp.latency_sensitive 1
+    write /dev/cpuctl/foreground/cpu.uclamp.min 5
+    write /dev/cpuctl/foreground/cpu.uclamp.latency_sensitive 1
+    write /dev/cpuctl/background/cpu.uclamp.max 50
+    write /dev/cpuctl/dex2oat/cpu.uclamp.max 60

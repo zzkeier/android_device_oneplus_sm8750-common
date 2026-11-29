@@ -246,6 +246,7 @@ PRODUCT_PACKAGES += \
     init.kernel.post_boot-sun_default_6_2.sh \
     init.oplus.rc \
     init.qcom.early_boot.sh \
+    init.qcom.power.rc \
     init.qcom.rc \
     init.qcom.recovery.rc \
     init.qcom.sh \
@@ -335,14 +336,21 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/perf/qapeconfigstore.xml:$(TARGET_COPY_OUT_VENDOR)/etc/perf/qapeconfigstore.xml
 
 # Power
+# Google-style hint driven Power HAL (power-libperfmgr). powerhint.json below is
+# generated from this platform's real cpufreq ladders and uclamp cgroups, it is
+# NOT interchangeable with Pixel/kona ones.
+# The QTI power HAL is dropped; libqti-perfd-client keeps coming from the blob
+# list (vendor/lib64/libqti-perfd-client.so) so perfd/perf2 boost IPC still works.
 PRODUCT_PACKAGES += \
-    android.hardware.power-service-qti \
+    android.hardware.power-service.lineage-libperfmgr \
     liboplus-uah-client
 
 PRODUCT_COPY_FILES += \
-    vendor/qcom/opensource/power/config/sun/powerhint.xml:$(TARGET_COPY_OUT_VENDOR)/etc/powerhint.xml
+    $(LOCAL_PATH)/powerhint.json:$(TARGET_COPY_OUT_VENDOR)/etc/powerhint.json
 
-$(call soong_config_set,qtipower,mode_ext_lib,power-ext-oplus)
+# Route device specific power modes (DOUBLE_TAP_TO_WAKE, charger cool down)
+# through the Oplus HAL extension instead of the default Pixel one.
+$(call soong_config_set,power_libperfmgr,mode_extension_lib,power-ext-oplus)
 
 # QSPA
 PRODUCT_PACKAGES += \
@@ -384,6 +392,10 @@ PRODUCT_SHIPPING_API_LEVEL := 35
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH) \
+    hardware/google/interfaces \
+    hardware/google/pixel \
+    hardware/google/pixel/power-libperfmgr \
+    hardware/lineage/interfaces/power-libperfmgr \
     hardware/oplus
 
 # Storage

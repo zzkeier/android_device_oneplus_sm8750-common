@@ -1,0 +1,266 @@
+{
+  "Nodes": [
+    {
+      "Name": "CPU0MinFreq",
+      "Path": "/sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq",
+      "Values": [
+        384000,
+        556800,
+        748800,
+        960000,
+        1152000,
+        1363200,
+        1555200,
+        1785600,
+        1996800,
+        2227200,
+        2400000,
+        2745600,
+        2918400,
+        3072000,
+        3321600,
+        3532800
+      ],
+      "DefaultIndex": 0
+    },
+    {
+      "Name": "CPU0MaxFreq",
+      "Path": "/sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq",
+      "Values": [
+        384000,
+        556800,
+        748800,
+        960000,
+        1152000,
+        1363200,
+        1555200,
+        1785600,
+        1996800,
+        2227200,
+        2400000,
+        2745600,
+        2918400,
+        3072000,
+        3321600,
+        3532800
+      ],
+      "DefaultIndex": 15
+    },
+    {
+      "Name": "CPU6MinFreq",
+      "Path": "/sys/devices/system/cpu/cpufreq/policy6/scaling_min_freq",
+      "Values": [
+        1017600,
+        1209600,
+        1401600,
+        1689600,
+        1958400,
+        2246400,
+        2438400,
+        2649600,
+        2841600,
+        3072000,
+        3283200,
+        3513600,
+        3801600,
+        4089600,
+        4204800,
+        4320000
+      ],
+      "DefaultIndex": 0
+    },
+    {
+      "Name": "CPU6MaxFreq",
+      "Path": "/sys/devices/system/cpu/cpufreq/policy6/scaling_max_freq",
+      "Values": [
+        1017600,
+        1209600,
+        1401600,
+        1689600,
+        1958400,
+        2246400,
+        2438400,
+        2649600,
+        2841600,
+        3072000,
+        3283200,
+        3513600,
+        3801600,
+        4089600,
+        4204800,
+        4320000
+      ],
+      "DefaultIndex": 15
+    },
+    {
+      "Name": "TopAppUclampMin",
+      "Path": "/dev/cpuctl/top-app/cpu.uclamp.min",
+      "Values": [
+        0,
+        5,
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        100
+      ],
+      "DefaultIndex": 2
+    },
+    {
+      "Name": "TopAppUclampMax",
+      "Path": "/dev/cpuctl/top-app/cpu.uclamp.max",
+      "Values": [
+        0,
+        5,
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        100
+      ],
+      "DefaultIndex": 10
+    },
+    {
+      "Name": "ForegroundUclampMin",
+      "Path": "/dev/cpuctl/foreground/cpu.uclamp.min",
+      "Values": [
+        0,
+        5,
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        100
+      ],
+      "DefaultIndex": 1
+    },
+    {
+      "Name": "BackgroundUclampMax",
+      "Path": "/dev/cpuctl/background/cpu.uclamp.max",
+      "Values": [
+        0,
+        5,
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        100
+      ],
+      "DefaultIndex": 6
+    }
+  ],
+  "Actions": [
+    {
+      "PowerHint": "INTERACTION",
+      "Node": "CPU0MinFreq",
+      "Value": 1152000,
+      "Duration": 500
+    },
+    {
+      "PowerHint": "INTERACTION",
+      "Node": "CPU6MinFreq",
+      "Value": 1401600,
+      "Duration": 500
+    },
+    {
+      "PowerHint": "INTERACTION",
+      "Node": "TopAppUclampMin",
+      "Value": 30,
+      "Duration": 500
+    },
+    {
+      "PowerHint": "DISPLAY_UPDATE_IMMINENT",
+      "Node": "CPU0MinFreq",
+      "Value": 1363200,
+      "Duration": 100
+    },
+    {
+      "PowerHint": "DISPLAY_UPDATE_IMMINENT",
+      "Node": "CPU6MinFreq",
+      "Value": 1689600,
+      "Duration": 100
+    },
+    {
+      "PowerHint": "LAUNCH",
+      "Node": "CPU0MinFreq",
+      "Value": 1785600,
+      "Duration": 2000
+    },
+    {
+      "PowerHint": "LAUNCH",
+      "Node": "CPU6MinFreq",
+      "Value": 1958400,
+      "Duration": 2000
+    },
+    {
+      "PowerHint": "LAUNCH",
+      "Node": "TopAppUclampMin",
+      "Value": 60,
+      "Duration": 2000
+    },
+    {
+      "PowerHint": "CAMERA_LAUNCH",
+      "Node": "CPU0MinFreq",
+      "Value": 1363200,
+      "Duration": 3000
+    },
+    {
+      "PowerHint": "CAMERA_LAUNCH",
+      "Node": "CPU6MinFreq",
+      "Value": 1958400,
+      "Duration": 3000
+    },
+    {
+      "PowerHint": "CAMERA_SHOT",
+      "Node": "CPU0MinFreq",
+      "Value": 1785600,
+      "Duration": 1000
+    },
+    {
+      "PowerHint": "CAMERA_SHOT",
+      "Node": "CPU6MinFreq",
+      "Value": 2841600,
+      "Duration": 1000
+    },
+    {
+      "PowerHint": "SUSTAINED_PERFORMANCE",
+      "Node": "CPU0MaxFreq",
+      "Value": 2400000,
+      "Duration": 0
+    },
+    {
+      "PowerHint": "SUSTAINED_PERFORMANCE",
+      "Node": "CPU6MaxFreq",
+      "Value": 2841600,
+      "Duration": 0
+    },
+    {
+      "PowerHint": "VR",
+      "Node": "CPU0MinFreq",
+      "Value": 1996800,
+      "Duration": 0
+    },
+    {
+      "PowerHint": "VR",
+      "Node": "CPU6MinFreq",
+      "Value": 2841600,
+      "Duration": 0
+    }
+  ]
+}
