@@ -98,8 +98,12 @@ TARGET_KERNEL_ADDITIONAL_FLAGS := CONFIG_OPLUS_DEVICE_DTBS=y
 TARGET_KERNEL_CONFIG := \
     gki_defconfig \
     vendor/sun_perf.config \
-    vendor/oplus/sun_perf.config \
-    vendor/abyss_ksu.config
+    vendor/oplus/sun_perf.config
+# vendor/abyss_ksu.config is intentionally disabled: the current
+# kernel/oneplus/sm8750 tree has no drivers/kernelsu, so the file does not
+# exist and the kconfig rule fails. Restore this line (and add the config file
+# / KSU patches to the kernel) once KernelSU is actually available.
+#    vendor/abyss_ksu.config
 
 # Kernel modules
 BOARD_SYSTEM_KERNEL_MODULES_LOAD := $(strip $(shell sed 's/#.*$$//;/^$$/d' $(COMMON_PATH)/modules.load.system_dlkm))
